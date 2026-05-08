@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dia das Mães</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #fff7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+header{
+    background: linear-gradient(to right, #ffb6c1, #ffc9d6);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1{
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+header p{
+    font-size: 18px;
+}
+
+nav{
+    background-color: #f8a5c2;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #fff0f5;
+}
+
+.container{
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+section{
+    background-color: white;
+    margin-bottom: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+}
+
+h2{
+    color: #f06292;
+    margin-bottom: 20px;
+    border-left: 6px solid #ffc1cc;
+    padding-left: 10px;
+}
+
+.lista{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card{
+    background-color: #ffe4ec;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0px 3px 8px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.card h3{
+    color: #ec407a;
+    margin-bottom: 10px;
+}
+
+.card p{
+    line-height: 25px;
+}
+
+.poesia{
+    background-color: #fff0f5;
+    border-left: 6px solid #f8a5c2;
+    padding: 20px;
+    font-size: 18px;
+    line-height: 35px;
+    border-radius: 10px;
+}
+
+footer{
+    background-color: #f8a5c2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 768px){
+
+    header h1{
+        font-size: 32px;
+    }
+
+    nav a{
+        display: inline-block;
+        margin: 8px;
+        font-size: 16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Dia das Mães</h1>
+    <p>Uma homenagem especial às mães brasileiras através da literatura, poesia e música.</p>
+</header>
+
+<nav>
+    <a href="#obras">Obras Literárias</a>
+    <a href="#poesia">Poesias</a>
+    <a href="#musicas">Músicas</a>
+</nav>
+
+<div class="container">
+
+    <!-- OBRAS LITERÁRIAS -->
+    <section id="obras">
+
+        <h2>Obras Literárias sobre Mães</h2>
+
+        <div class="lista">
+
+            <div class="card">
+                <h3>Para Sempre</h3>
+                <p><strong>Carlos Drummond de Andrade</strong></p>
+                <br>
+                <p>
+                    “Mãe não morre nunca.
+                    Mãe ficará sempre junto de seu filho.”
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Minha Mãe</h3>
+                <p><strong>Machado de Assis</strong></p>
+                <br>
+                <p>
+                    “Nenhum amor é tão constante
+                    quanto o amor de uma mãe.”
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Oração para Minha Mãe</h3>
+                <p><strong>Raul Bopp</strong></p>
+                <br>
+                <p>
+                    “Mãe é silêncio, cuidado e presença,
+                    mesmo quando está distante.”
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>As Mães</h3>
+                <p><strong>Maxim Gorki</strong></p>
+                <br>
+                <p>
+                    “As mães sabem amar com uma força
+                    que o mundo inteiro não consegue explicar.”
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- POESIA -->
+    <section id="poesia">
+
+        <h2>Dia das Mães - John Russo</h2>
+
+        <div class="poesia">
+
+            E neste dia das mães<br>
+            Eu quero te dizer<br>
+            Que se existe um amor maior<br>
+            Não cheguei a conhecer<br><br>
+
+            O que peço para ciência<br>
+            Não é nada anormal<br>
+            Só queria que um dia<br>
+            Nossa mãe fosse imortal<br><br>
+
+            E as mães que estão no céu<br>
+            Deixo minha gratidão,<br>
+            Ninguém morre quando é inquilino<br>
+            Dentro do nosso coração.
+
+        </div>
+
+    </section>
+
+    <!-- MÚSICAS -->
+    <section id="musicas">
+
+        <h2>Músicas Brasileiras sobre as Mães</h2>
+
+        <div class="lista">
+
+            <div class="card">
+                <h3>Lady Laura</h3>
+                <p>Roberto Carlos</p>
+            </div>
+
+            <div class="card">
+                <h3>No Dia em Que Eu Saí de Casa</h3>
+                <p>Zezé Di Camargo & Luciano</p>
+            </div>
+
+            <div class="card">
+                <h3>Mamãe</h3>
+                <p>Aline Barros</p>
+            </div>
+
+            <div class="card">
+                <h3>Canção para Mamãe</h3>
+                <p>Crystian & Ralf</p>
+            </div>
+
+            <div class="card">
+                <h3>Mãe</h3>
+                <p>Rick & Renner</p>
+            </div>
+
+            <div class="card">
+                <h3>Obrigado Mãe</h3>
+                <p>Grupo Revelação</p>
+            </div>
+
+            <div class="card">
+                <h3>Espelho</h3>
+                <p>João Nogueira</p>
+            </div>
+
+            <div class="card">
+                <h3>É Preciso Saber Viver</h3>
+                <p>Titãs</p>
+            </div>
+
+            <div class="card">
+                <h3>Aos Olhos do Pai</h3>
+                <p>Diante do Trono</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>Feito por Marilia Silva - 2º Ano Informática</p>
+</footer>
+
+</body>
+</html>

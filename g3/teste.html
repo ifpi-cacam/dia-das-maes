@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Melhor Mãe do Mundo</title>
+    <link rel="stylesheet" href="teste.css">
+</head>
+<body>
+
+    <title>
+        <h1>Para a Melhor Mãe do Mundo <br>
+        <span class="subtitle">Feliz Dia das Mães! 🌸</span></h1>
+        </title>
+
+    <div class="image-container" style=" width: 100%;
+    max-width: 600px;">
+        <img src="https://i.pinimg.com/1200x/25/ed/96/25ed967416ef790e3e4671a28c5fac67.jpg" alt="Mãe e filho" class="responsive-img">
+    </div>
+
+    <main>
+        <section class="message-box">
+            <h2>Querida Mamãe,</h2>
+            <p>Obrigado por ser meu porto seguro, minha força e minha maior inspiração. Seu amor é o que ilumina meus dias.</p>
+            
+            <!-- Botão 1 -->
+            <button class="loveButton">Clique para um segredo ❤️</button>
+            <p class="secretMessage hidden">Você é a mulher mais incrível que conheço! 😍</p>
+        </section>
+
+        <section class="message-box">
+            <h2>Com amor,</h2>
+            <p>Neste dia, quero que saibas que te admiro mais do que as palavras podem expressar. Você é meu exemplo!</p>
+            
+            <!-- Botão 2 -->
+            <button class="loveButton">Clique para um segredo ❤️</button>
+            <p class="secretMessage hidden">Você é a melhor mãe do mundo! ❤️</p>
+        </section>
+    </main>
+
+    <script>
+        // Seleciona todos os botões e mensagens
+        const buttons = document.querySelectorAll('.loveButton');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Encontra a mensagem oculta relacionada ao botão clicado
+                const message = this.nextElementSibling;
+                message.classList.toggle('hidden');
+            });
+        });
+    </script>
+    <h1>Produzido por: Roberta Lorrane da Silva Sales</h1>
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+
+body {
+    background-color: #f19ab7; /* Rosa bem clarinho */
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #4a4a4a;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    border: 2px solid #f8bbd0;
+}
+
+/* Títulos */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #d81b60;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: #ad1457;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* Imagem */
+.foto-moldura img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #f8bbd0;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.foto-moldura img:hover {
+    transform: scale(1.05);
+}
+
+/* Texto */
+.mensagem p {
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Player */
+.player-musica {
+    background: #fff1f5;
+    padding: 15px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+}
+
+.player-musica p {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Animação Suave */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    animation: fadeIn 1.5s ease-out;
+}

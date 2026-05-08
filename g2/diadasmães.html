@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para as Mamães do Instituto Federal - Com Amor</title>
+    <link rel="stylesheet" href="diadasmães.css">
+</head>
+<body>
+
+    <div id="particles-container"></div>
+
+    <header>
+        <h1>Para as mães do Instituto Federal! <span>💜</span></h1>
+    </header>
+
+    <div class="container">
+        <section class="card main-card">
+            <p class="message">
+                "Mãe, você é a tradução mais pura do amor. Este espaço foi criado apenas para te lembrar o quanto você é especial e essencial ns nossas vidas!"
+            </p>
+
+            <p>
+                1 Coríntios 13:4-7: "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha..."
+            </p>
+        </section>
+
+        <h3>Passe o mouse (ou toque) para revelar:</h3>
+        
+        <section class="interactive-grid">
+            <div class="reveal-card">
+                <div class="card-inner">
+                    <div class="card-front">O que você é...</div>
+                    <div class="card-back">Minha maior inspiração! 💜</div>
+                </div>
+            </div>
+            <div class="reveal-card">
+                <div class="card-inner">
+                    <div class="card-front">Obrigado por...</div>
+                    <div class="card-back">Sempre acreditar em mim. 💜</div>
+                </div>
+            </div>
+            <div class="reveal-card">
+                <div class="card-inner">
+                    <div class="card-front">Meu desejo...</div>
+                    <div class="card-back">Toda a felicidade do mundo! 💜</div>
+                </div>
+            </div>
+        </section>
+
+        <button class="btn-surprise" onclick="lancarCoracoes()">Clique para um abraço virtual</button>
+    </div>
+
+    <footer>
+        Feito com carinho para você! &copy; 2026
+        <p>Por: Grazyelle Evelyn da Silva Ribeiro</p>
+            <p>Segundo ano de Informática!</p>
+    </footer>
+
+    <script>
+        function lancarCoracoes() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💜';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 4000);
+            }
+            alert("Sinta meu abraço bem forte! Te amo! 💜");
+        }
+    </script>
+</body>
+</html>

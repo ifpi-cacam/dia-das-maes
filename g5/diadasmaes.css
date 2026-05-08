@@ -1,0 +1,108 @@
+/* Definição das cores e reset básico */
+:root {
+    --rosa-escuro: #ff69b4; /* Hot Pink */
+    --rosa-claro: #ffe4e1;  /* Misty Rose */
+    --texto: #4a4a4a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--rosa-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Container principal */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, var(--rosa-claro) 0%, #fce4ec 100%);
+}
+
+/* Cartão de Mensagem */
+.card {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    z-index: 10;
+    border: 2px solid var(--rosa-escuro);
+    animation: fadeIn 2s ease-in-out;
+}
+
+.titulo {
+    color: var(--rosa-escuro);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mensagem {
+    color: var(--texto);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.decoracao {
+    margin-top: 20px;
+    font-size: 2rem;
+    color: var(--rosa-escuro);
+    animation: bater 1.5s infinite;
+}
+
+/* Efeito de Flores Flutuantes */
+.flower {
+    position: absolute;
+    font-size: 2rem;
+    user-select: none;
+    z-index: 1;
+    animation: flutuar 10s linear infinite;
+}
+
+/* Posicionamento e variações das flores */
+.f1 { left: 10%; animation-duration: 8s; }
+.f2 { left: 30%; animation-duration: 12s; animation-delay: 2s; }
+.f3 { left: 50%; animation-duration: 7s; }
+.f4 { left: 70%; animation-duration: 15s; animation-delay: 1s; }
+.f5 { left: 90%; animation-duration: 9s; }
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bater {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes flutuar {
+    0% {
+        top: 110%;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: -10%;
+        transform: translateX(50px) rotate(360deg);
+      
+    }
+    footer{
+      text-align: center;
+    }
+}

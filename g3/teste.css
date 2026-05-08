@@ -1,0 +1,77 @@
+/* Estilos Gerais - Soft Aesthetic */
+body {
+    background-color: #fce4ec; /* Rosa muito claro */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #555;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #ad1457;
+}
+
+.subtitle {
+    font-size: 0.8em;
+    color: #d81b60;
+}
+
+.image-container {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.responsive-img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.message-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #d81b60;
+    margin-top: 0;
+}
+
+.loveButton {
+    background-color: #f48fb1;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.loveButton:hover {
+    background-color: #ec407a;
+}
+
+.secretMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ad1457;
+    transition: all 0.5s ease;
+}
+
+/* Classe para esconder elementos */
+.hidden {
+    display: none;
+}

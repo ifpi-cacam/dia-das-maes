@@ -1,0 +1,168 @@
+/* --- Configurações Globais --- */
+:root {
+    --bg-color: #fffafb;
+    --primary-color: #b784a7;
+    --text-color: #333333;
+    --quote-color: #555555;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    font-family: var(--font-body);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Container Principal --- */
+.slideshow-container {
+    position: relative;
+    width: 85%;
+    max-width: 900px;
+    height: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(183, 132, 167, 0.2);
+    overflow: hidden;
+}
+
+/* --- Base do Slide --- */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    box-sizing: border-box;
+}
+
+/* --- Controle de Tempo e Animações --- */
+/* Ciclo total de 35 segundos. Slides normais = 5s. Último slide = 10s. */
+.slide:nth-child(1) { animation: normalFade 35s infinite ease-in-out; animation-delay: 0s; }
+.slide:nth-child(2) { animation: normalFade 35s infinite ease-in-out; animation-delay: 5s; }
+.slide:nth-child(3) { animation: normalFade 35s infinite ease-in-out; animation-delay: 10s; }
+.slide:nth-child(4) { animation: normalFade 35s infinite ease-in-out; animation-delay: 15s; }
+.slide:nth-child(5) { animation: normalFade 35s infinite ease-in-out; animation-delay: 20s; }
+
+/* O slide 6 ganha a animação final e começa no segundo 25 */
+.slide:nth-child(6) { animation: finalFade 35s infinite ease-in-out; animation-delay: 25s; }
+
+/* Animação para os slides 1 ao 5 (dura 5 segundos na tela) */
+@keyframes normalFade {
+    0% { opacity: 0; transform: scale(1.02); }
+    3%, 11% { opacity: 1; transform: scale(1); } /* Fica visível por ~3.5 segundos */
+    14.3% { opacity: 0; transform: scale(0.98); }
+    100% { opacity: 0; }
+}
+
+/* Animação para o slide 6 (dura 10 segundos na tela para dar tempo de ler) */
+@keyframes finalFade {
+    0% { opacity: 0; transform: scale(1.02); }
+    3%, 25% { opacity: 1; transform: scale(1); } /* Fica visível por quase 8 segundos */
+    28.5% { opacity: 0; transform: scale(0.98); }
+    100% { opacity: 0; }
+}
+
+/* --- Tipografia nos Slides --- */
+h1 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 3.2em;
+    margin-bottom: 10px;
+    margin-top: 0;
+    font-weight: 600;
+}
+
+p {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    font-size: 1.4em;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.quote {
+    font-style: italic;
+    color: var(--quote-color);
+    position: relative;
+    padding: 0 20px;
+}
+
+/* --- Estilização de Tipos de Slide --- */
+.text-slide .content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px;
+}
+
+.cover-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-slide .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 0.70);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px;
+}
+
+.cover-slide .overlay h1, 
+.cover-slide .overlay p {
+    text-shadow: 0px 0px 15px rgba(255, 255, 255, 1), 
+                 0px 0px 30px rgba(255, 255, 255, 0.8);
+}
+
+.image-slide .content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    align-items: center;
+}
+
+.image-slide .content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-slide .content .text {
+    padding: 50px;
+    text-align: left;
+}
+
+/* Estilo para a assinatura fixada no rodapé */
+.assinatura-fixa {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-body);
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}

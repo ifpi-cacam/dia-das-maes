@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Dia das Mães</title>
+
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body>
+
+  <div class="quiz-container">
+
+    <div class="quiz-header">
+      <h1>🌸 Quiz Especial Dia das Mães 🌸</h1>
+      <p id="progress">Pergunta 1 de 7</p>
+    </div>
+
+    <div class="question-box">
+      <h2 class="question" id="question">
+        Pergunta aqui
+      </h2>
+
+      <div class="answers" id="answers"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button class="next-btn" id="nextBtn">
+        Próxima Pergunta 💖
+      </button>
+    </div>
+
+    <p class="credits">
+      Desenvolvido por: José Vitor, Maria Gabriele de Sousa e Izadora Ribeiro<br>
+      2° Info
+    </p>
+
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: 'Qual dessas frases é clássica de mãe?',
+        answers: [
+          { text: '"Pode dormir tarde hoje"', correct: false },
+          { text: '"Coma só besteira"', correct: false },
+          { text: '"Leva casaco porque vai esfriar"', correct: true },
+          { text: '"Não precisa me avisar onde vai"', correct: false }
+        ]
+      },
+
+      {
+        question: 'Qual presente é mais tradicional no Dia das Mães?',
+        answers: [
+          { text: 'Videogame', correct: false },
+          { text: 'Flores', correct: true },
+          { text: 'Bola de futebol', correct: false },
+          { text: 'Skate', correct: false }
+        ]
+      },
+
+      {
+        question: 'Qual comida costuma lembrar “comida de mãe”?',
+        answers: [
+          { text: 'Fast-food', correct: false },
+          { text: 'Salgadinho', correct: false },
+          { text: 'Macarrão instantâneo', correct: false },
+          { text: 'Lasanha caseira', correct: true }
+        ]
+      },
+
+      {
+        question: 'Em qual mês é comemorado o Dia das Mães no Brasil?',
+        answers: [
+          { text: 'Janeiro', correct: false },
+          { text: 'Maio', correct: true },
+          { text: 'Agosto', correct: false },
+          { text: 'Dezembro', correct: false }
+        ]
+      },
+
+      {
+        question: 'O que muitas mães dizem quando o filho demora a responder?',
+        answers: [
+          { text: '"Sem problemas!"', correct: false },
+          { text: '"Você sumiu?"', correct: true },
+          { text: '"Pode ignorar"', correct: false },
+          { text: '"Nem precisa responder"', correct: false }
+        ]
+      },
+
+      {
+        question: 'Qual destas atitudes costuma deixar as mães felizes?',
+        answers: [
+          { text: 'Bagunçar a casa inteira', correct: false },
+          { text: 'Ignorar mensagens', correct: false },
+          { text: 'Receber carinho e atenção', correct: true },
+          { text: 'Esquecer datas especiais', correct: false }
+        ]
+      },
+
+      {
+        question: 'Qual palavra combina mais com mãe?',
+        answers: [
+          { text: 'Raiva', correct: false },
+          { text: 'Amor', correct: true },
+          { text: 'Indiferença', correct: false },
+          { text: 'Distância', correct: false }
+        ]
+      }
+    ];
+
+    const questionElement = document.getElementById('question');
+    const answersElement = document.getElementById('answers');
+    const nextBtn = document.getElementById('nextBtn');
+    const progress = document.getElementById('progress');
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function startQuiz() {
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+
+      const current = questions[currentQuestion];
+
+      progress.innerText = `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+      questionElement.innerText = current.question;
+
+      current.answers.forEach(answer => {
+        const button = document.createElement('button');
+
+        button.innerText = answer.text;
+        button.classList.add('answer');
+
+        if(answer.correct) {
+          button.dataset.correct = answer.correct;
+        }
+
+        button.addEventListener('click', selectAnswer);
+
+        answersElement.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextBtn.style.display = 'none';
+      answersElement.innerHTML = '';
+    }
+
+    function selectAnswer(e) {
+      const selectedBtn = e.target;
+      const correct = selectedBtn.dataset.correct === 'true';
+
+      if(correct) {
+        selectedBtn.classList.add('correct');
+        score++;
+      } else {
+        selectedBtn.classList.add('wrong');
+      }
+
+      Array.from(answersElement.children).forEach(button => {
+        if(button.dataset.correct === 'true') {
+          button.classList.add('correct');
+        }
+
+        button.disabled = true;
+      });
+
+      nextBtn.style.display = 'block';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentQuestion++;
+
+      if(currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showScore();
+      }
+    });
+
+    function showScore() {
+      resetState();
+
+      questionElement.innerText =
+        `💖 Você acertou ${score} de ${questions.length} perguntas!`;
+
+      nextBtn.innerText = 'Jogar Novamente';
+
+      nextBtn.style.display = 'block';
+
+      nextBtn.onclick = () => {
+        currentQuestion = 0;
+        score = 0;
+        nextBtn.innerText = 'Próxima Pergunta 💖';
+        startQuiz();
+      };
+    }
+
+    startQuiz();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dia das Mães</title>
+    <meta http-equiv="refresh" content="14;url=diadasmaes.html">
+    <style>
+       /* ... o resto do seu código CSS continua igualzinho ... */        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffd6e7, #fff0f5);
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+        }
+
+        .container{
+            text-align: center;
+            animation: aparecer 2s ease;
+        }
+
+        /* Coração */
+        .coracao{
+            position: relative;
+            width: 120px;
+            height: 120px;
+            background: #ff4d79;
+            margin: auto;
+            transform: rotate(-45deg);
+            animation: bater 1.5s infinite;
+            box-shadow: 0 0 25px rgba(255, 77, 121, 0.5);
+        }
+
+        .coracao::before,
+        .coracao::after{
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: #ff4d79;
+            border-radius: 50%;
+        }
+
+        .coracao::before{
+            top: -60px;
+            left: 0;
+        }
+
+        .coracao::after{
+            left: 60px;
+            top: 0;
+        }
+
+        /* Mensagem */
+        h1{
+            margin-top: 70px;
+            color: #d81b60;
+            font-size: 3rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        p{
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .assinatura{
+            margin-top: 25px;
+            font-size: 1rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Flores decorativas */
+        .flor{
+            position: absolute;
+            font-size: 30px;
+            animation: flutuar 6s infinite linear;
+            opacity: 0.8;
+        }
+
+        .flor1{
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .flor2{
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .flor3{
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        /* Animações */
+        @keyframes bater{
+            0%{
+                transform: rotate(-45deg) scale(1);
+            }
+
+            50%{
+                transform: rotate(-45deg) scale(1.1);
+            }
+
+            100%{
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        @keyframes aparecer{
+            from{
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes flutuar{
+            0%{
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100%{
+                transform: translateY(-120px) rotate(360deg);
+            }
+        }
+
+        /* Responsividade */
+        @media(max-width: 700px){
+
+            h1{
+                font-size: 2rem;
+            }
+
+            p{
+                font-size: 1rem;
+            }
+
+            .coracao{
+                width: 90px;
+                height: 90px;
+            }
+
+            .coracao::before,
+            .coracao::after{
+                width: 90px;
+                height: 90px;
+            }
+
+            .coracao::before{
+                top: -45px;
+            }
+
+            .coracao::after{
+                left: 45px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Flores -->
+    <div class="flor flor1">🌸</div>
+    <div class="flor flor2">🌷</div>
+    <div class="flor flor3">💖</div>
+
+    <div class="container">
+
+        <div class="coracao"></div>
+
+        <h1 id="titulo"></h1>
+
+        <p id="mensagem"></p>
+
+       <!-- Assinatura
+       <div class="assinatura">
+            — Turmas de Informática 
+        </div>
+        -->
+
+    </div>
+
+    <script>
+
+        // Texto que será digitado
+        const tituloTexto = "Feliz Dia das Mães! 💖";
+        const mensagemTexto = 
+        "Obrigado por cada conselho, carinho e apoio. Vocês são inspiração, força e amor em nossas vidas." ; 
+        
+        // Caso queira adicionar esta mensagem, descomente a linha abaixo
+        // Esta pequena homenagem foi feita com muito carinho pelas turmas de informática instruidas pelo professor Nairon.
+
+        const titulo = document.getElementById("titulo");
+        const mensagem = document.getElementById("mensagem");
+
+        let i = 0;
+        let j = 0;
+
+        // Digita o título
+        function escreverTitulo(){
+
+            if(i < tituloTexto.length){
+
+                titulo.innerHTML += tituloTexto.charAt(i);
+                i++;
+
+                setTimeout(escreverTitulo, 100);
+
+            }else{
+
+                setTimeout(escreverMensagem, 500);
+            }
+        }
+
+        // Digita a mensagem
+        function escreverMensagem(){
+
+            if(j < mensagemTexto.length){
+
+                mensagem.innerHTML += mensagemTexto.charAt(j);
+                j++;
+
+                setTimeout(escreverMensagem, 35);
+            }
+        }
+
+        // Começa depois de 1 segundo
+        setTimeout(escreverTitulo, 1000);
+
+    </script>
+
+</body>
+</html>
