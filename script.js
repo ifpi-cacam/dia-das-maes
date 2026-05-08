@@ -7,11 +7,9 @@ const grupos = [
   {
     grupo: "Grupo 1",
     integrantes: [
-      "José Vitor",
-      "Maria Gabriele de Sousa",
-      "Izadora Ribeiro"
+	"Evilee Costa"
     ],
-    link: "./g1/quiz.html"
+    link: "./g6/feliz-dia.html"
   },
 
   {
@@ -49,10 +47,12 @@ const grupos = [
 
   {
     grupo: "Grupo 6",
-    integrantes: [
-      "Evilee Costa"
+    integrantes: [      
+      "José Vitor",
+      "Maria Gabriele de Sousa",
+      "Izadora Ribeiro"	  
     ],
-    link: "./g6/feliz-dia.html"
+    link: "./g1/quiz.html"
   },
 
   {
